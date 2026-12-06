@@ -57,7 +57,7 @@
       (botoes ? '<div class="pagamentos">' + botoes + '</div>' : '<p class="aviso" style="margin-top:10px" data-i18n="ck_breve">Checkout abrindo em breve. Fale conosco pelo WhatsApp para garantir sua vaga.</p>') +
       '<div id="ck-msg" class="aviso" style="margin-top:12px" hidden></div>' +
       '<div class="selos"><span>🔒 SSL</span><span>PCI-DSS</span><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Elo</span><span>Apple Pay</span><span>Google Pay</span><span>Pix</span><span>PayPal</span></div>' +
-      '<p style="margin-top:12px;color:var(--t3);font-size:.82rem" data-i18n="ck_entrega">Após a confirmação, seu ingresso/acesso é entregue por e-mail, WhatsApp e fica disponível na Área de Membros.</p>' +
+      '<p style="margin-top:12px;color:var(--t3);font-size:.82rem" data-i18n="ck_entrega">Após a confirmação, seu ingresso/acesso é entregue por e-mail, WhatsApp e fica disponível na Área de Membros.</p <a href="/sophorenkakoren/termos/" target="_blank" style="color:var(--ouro-2)">' + SK.t('termosLink', 'Termos e Privacidade') + '</a></p>' +
       '<p style="margin-top:10px"><a class="btn pq" target="_blank" rel="noopener" href="https://wa.me/5598985802413?text=' + encodeURIComponent('Olá! Tenho interesse em: ' + item.titulo) + '">WhatsApp</a></p>'
     );
     var f = m.querySelector('#ck-dados'), msg = m.querySelector('#ck-msg');

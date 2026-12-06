@@ -13,6 +13,7 @@ document.addEventListener('sk:pronto', async function () {
     return '<section class="secao" id="com-' + esc(c.slug) + '" style="padding-top:20px"><div class="cartao ficha" style="--cor:' + SK.CHAKRAS[(ci * 3 + 6) % 7] + '"><span class="geo" style="width:260px;height:260px">' + SK.geo('metatron') + '</span>' +
       '<span class="tag">' + t('painelCom', 'Painel da comunidade') + '</span><h2 class="ouro" style="font-family:var(--serif);font-size:clamp(1.3rem,4vw,2rem);letter-spacing:.06em">' + esc(c.nome) + '</h2>' +
       (c.descricao ? '<p style="font-family:var(--corpo);font-style:italic;font-size:1.2rem">' + esc(c.descricao) + '</p>' : '') +
+      (c.slug === 'luxe-womans-club' ? '<p style="margin-top:12px"><a class="btn pq" href="/sophorenkakoren/womans-club/">❀ ' + t('paginaClube', 'Página do Clube') + '</a></p>' : '') +
       '<dl><div><dt>' + t('objetivo', 'Objetivo') + '</dt><dd>' + esc(c.objetivo || '') + '</dd></div><div><dt>' + t('requisitos', 'Requisitos') + '</dt><dd>' + esc(c.requisitos || '') + '</dd></div>' +
       '<div><dt>' + t('visao', 'Visão') + '</dt><dd>' + esc(c.visao || '') + '</dd></div><div><dt>' + t('quemPode', 'Quem pode participar') + '</dt><dd>' + esc(c.quem_pode || '') + '</dd></div></dl></div>' +
       (ps.length ? '<h3 class="ouro" style="font-family:var(--serif);text-align:center;margin:40px 0 18px;font-size:1.4rem">' + t('planosAcesso', 'Planos de acesso') + '</h3><div class="grade" style="--min:260px">' +

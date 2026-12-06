@@ -208,3 +208,37 @@ a.cartao:hover{--ty:-4px;transform:perspective(900px) rotateX(var(--rx,0deg)) ro
 .logo{min-width:0}
 .logo span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:440px){.logo span{font-size:.6rem;letter-spacing:.06em}.logo img{width:34px;height:34px}.idioma{padding:6px 4px}.topo-in{gap:8px;padding:10px 12px}}
+
+/* ===== NÍVEL 2 ★ LUXE WOMAN'S BUSINESS GENERAL CLUB: ouro rosé + violeta ===== */
+.wc{--rose-1:#FFE3EA;--rose-2:#F2A7BE;--rose-3:#B76E79;--cor:#F2A7BE}
+.wc-ouro{background:linear-gradient(120deg,var(--rose-1),var(--rose-2) 35%,var(--ouro-2) 65%,var(--rose-1));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reluz 10s linear infinite;font-size:clamp(1.4rem,5.6vw,3.4rem)!important}
+.wc .cab h2,.wc .cab h1{background:linear-gradient(120deg,var(--rose-1),var(--rose-2),var(--ouro-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wc .cab .sobre{color:var(--rose-2)}
+.wc-nivel{font:700 .8rem var(--ui);letter-spacing:.5em;color:var(--rose-2);margin-bottom:8px;padding-left:.5em}
+.wc-selo .aura{background:radial-gradient(circle,rgba(255,200,215,.32),rgba(183,110,121,.28) 40%,transparent 68%)}
+.wc-lotus{position:absolute;inset:-26%;color:var(--rose-2);opacity:.35;filter:drop-shadow(0 0 12px var(--rose-2));animation:gira 90s linear infinite reverse}
+.wc-lotus svg{width:100%;height:100%}
+.wc-btn{background:linear-gradient(120deg,var(--rose-1),var(--rose-2) 55%,var(--rose-3));color:#2a0b1e;border:0;box-shadow:0 8px 30px -10px rgba(242,167,190,.7)}
+.wc-btn:hover{color:#2a0b1e;filter:brightness(1.06)}
+.wc .cartao{--cor:var(--rose-2)}
+.wc .cartao h3{color:var(--rose-1)}
+.wc-manifesto{text-align:center;font-size:1.45rem;font-style:italic}
+.wc-aspas{font-family:var(--serif);font-size:4rem;line-height:.6;color:var(--rose-2)}
+.wc-beneficios{max-width:760px;margin:0 auto}
+.wc-beneficios ul{list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.wc-beneficios li{padding-left:26px;position:relative;font-family:var(--corpo);font-size:1.18rem}
+.wc-beneficios li::before{content:"❀";position:absolute;left:0;color:var(--rose-2)}
+.etapa .num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin-bottom:12px;font-family:var(--serif);font-size:1.3rem;color:#2a0b1e;background:linear-gradient(135deg,var(--rose-1),var(--rose-2))}
+.faq summary{cursor:pointer;font-family:var(--serif);color:var(--rose-1);letter-spacing:.03em;list-style:none}
+.faq summary::after{content:" ✦";color:var(--rose-2)}
+.faq p{margin-top:10px}
+
+/* evita rolagem lateral no celular */
+.sk{overflow-x:clip}
+/* WhatsApp flutuante */
+.wa-flutuante{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 30%,#3BF08A,#1FAF5B);box-shadow:0 0 0 2px rgba(231,194,90,.55),0 0 26px rgba(37,211,102,.55),0 14px 30px -10px #000;transition:transform .25s}
+.wa-flutuante:hover{transform:scale(1.08)}
+.wa-flutuante svg{width:30px;height:30px}
+.wa-flutuante::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(37,211,102,.6);animation:onda 2.6s ease-out infinite}
+@keyframes onda{to{transform:scale(1.5);opacity:0}}
+.forca b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}

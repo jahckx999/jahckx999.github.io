@@ -3,7 +3,7 @@ document.addEventListener('sk:pronto', function () {
   async function mostrar(f) {
     box.classList.add('carregando');
     try { var ev = await SK.carregarEventos(f); box.innerHTML = ''; ev.forEach(function (e) { box.appendChild(SK.cartaoEvento(e)); });
-      if (!ev.length) box.innerHTML = '<p class="vazio">' + SK.t('semEventos', 'Novos eventos em breve.') + '</p>'; }
+      if (!ev.length) { box.innerHTML = '<p class="vazio">' + SK.t('semEventos', 'Novos eventos em breve.') + '</p>'; if (!f) SK.mostrarVip(); } }
     catch (e) { box.innerHTML = '<p class="vazio">' + SK.esc(e.message) + '</p>'; }
     box.classList.remove('carregando');
     var slug = new URLSearchParams(location.search).get('e');
