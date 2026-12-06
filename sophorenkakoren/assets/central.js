@@ -211,6 +211,48 @@
     $('#exp-l').onclick = function () { baixar('propostas-b2b.csv', csv([['data', 'empresa', 'nome', 'email', 'whatsapp', 'servico', 'porte', 'formato', 'objetivo', 'status']].concat(l.map(function (x) { return [x.created_at, x.empresa, x.nome, x.email, x.whatsapp, x.servico, x.porte, x.formato, x.mensagem, x.status]; })))); };
   };
 
+  M['Recrutamento'] = async function () {
+    var [l, cfg] = await Promise.all([
+      db('sk_recrutamento?select=*&order=created_at.desc').catch(function (e) { toast(e.message, 1); return []; }),
+      db('sk_settings?select=value&key=eq.recrutamento').catch(function () { return []; })
+    ]);
+    cfg = (cfg[0] && cfg[0].value) || { link: '', link_publico: false };
+    var PERF = { empresa: 'Empresa', partner: 'Partner', investidor: 'Investidor', membro: 'Membro' }, ST = ['nova', 'em análise', 'aprovada', 'convidada', 'recusada'];
+    corpo.innerHTML = '<div class="kpis">' + Object.keys(PERF).map(function (p, i) { return '<div class="kpi" style="--cor:' + SK.CHAKRAS[i * 2] + '"><small>' + PERF[p] + 's</small><b>' + l.filter(function (x) { return x.perfil === p; }).length + '</b></div>'; }).join('') + '<div class="kpi" style="--cor:var(--ouro-2)"><small>Novas</small><b>' + l.filter(function (x) { return x.status === 'nova'; }).length + '</b></div></div>' +
+      '<div class="cartao" style="margin-bottom:18px"><h3>Comunidade de seleção no WhatsApp Business</h3><form class="f form2" id="fr-cfg"><label class="c largo"><span>Link de convite da comunidade</span><input name="link" type="url" placeholder="https://chat.whatsapp.com/…" value="' + esc(cfg.link || '') + '"></label><label class="c"><span>Mostrar botão "Já recebi convite" no site?</span><select name="pub"><option value="false"' + (cfg.link_publico ? '' : ' selected') + '>Não (só envio aos aprovados)</option><option value="true"' + (cfg.link_publico ? ' selected' : '') + '>Sim</option></select></label></form><div class="barra" style="margin-top:10px"><button class="btn ouro-b pq" id="fr-ok">Salvar</button><a class="btn pq" href="/sophorenkakoren/recrutamento/" target="_blank">Ver página de Admissões</a></div></div>' +
+      '<div class="barra"><label class="c"><span>Perfil</span><select id="fr-p"><option value="">Todos</option>' + Object.keys(PERF).map(function (p) { return '<option value="' + p + '">' + PERF[p] + '</option>'; }).join('') + '</select></label><button class="btn pq" id="fr-exp">Exportar CSV</button></div><div id="fr-lista" class="rolar"></div>';
+    function lista() {
+      var f = $('#fr-p').value, v = l.filter(function (x) { return !f || x.perfil === f; });
+      $('#fr-lista').innerHTML = '<table class="tab"><thead><tr><th>Pessoa</th><th>Perfil</th><th>Empresa · cargo</th><th>Interesse / motivo</th><th>Status</th><th></th></tr></thead><tbody>' + v.map(function (x) {
+        return '<tr><td><b>' + esc(x.nome) + '</b><br><small>' + esc(x.email) + '<br>' + esc(x.whatsapp || '') + '<br>' + esc(x.local || '') + '</small></td><td>' + esc(PERF[x.perfil]) + '</td><td>' + esc([x.empresa, x.cargo, x.porte].filter(Boolean).join(' · ')) + (SK.urlSegura(x.site) ? '<br><a href="' + esc(SK.urlSegura(x.site)) + '" target="_blank" rel="noopener">site</a>' : (x.site ? '<br><small>' + esc(x.site) + '</small>' : '')) + '</td><td style="max-width:320px">' + esc(x.interesse || '') + '<br><small>' + esc(x.mensagem || '') + '</small></td>' +
+          '<td><select data-rs="' + x.id + '" style="padding:6px;border-radius:8px;background:#0b0420;border:1px solid var(--linha2)">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td>' +
+          '<td style="white-space:nowrap"><button class="btn ouro-b pq" data-conv="' + x.id + '">Aprovar e convidar</button> <button class="btn pq" data-conv-wa="' + x.id + '">WhatsApp</button></td></tr>';
+      }).join('') + '</tbody></table>' + (v.length ? '' : '<p class="vazio">Nenhuma inscrição ainda.</p>');
+      $$('[data-rs]').forEach(function (s) { s.onchange = function () { mudar(s.dataset.rs, s.value); }; });
+      $$('[data-conv]').forEach(function (b) { b.onclick = function () { convidar(b.dataset.conv, true); }; });
+      $$('[data-conv-wa]').forEach(function (b) { b.onclick = function () { convidar(b.dataset.convWa, false); }; });
+    }
+    async function mudar(id, st) { try { await db('sk_recrutamento?id=eq.' + id, { metodo: 'PATCH', corpo: { status: st } }); l.forEach(function (x) { if (x.id === id) x.status = st; }); toast('Status: ' + st); } catch (e) { toast(e.message, 1); } }
+    function convidar(id, aprovar) {
+      var x = l.filter(function (y) { return y.id === id; })[0], n = String(x.whatsapp || '').replace(/\D/g, '');
+      if (!n) return toast('Esta inscrição não tem WhatsApp', 1);
+      if (aprovar && !SK.urlSegura(cfg.link)) return toast('Cole primeiro o link da comunidade acima e salve', 1);
+      var msg = aprovar ? 'Olá, ' + x.nome + '! ✦ Sua inscrição no EL SOPHORENKAKOREN foi aprovada pela curadoria. Seja bem-vindo(a)! Entre na nossa comunidade oficial: ' + cfg.link
+                        : 'Olá, ' + x.nome + '! Aqui é da EL SOPHORENKAKOREN. Recebemos sua inscrição como ' + PERF[x.perfil] + '. Podemos conversar rapidamente?';
+      window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      mudar(id, aprovar ? 'convidada' : 'em análise'); lista();
+    }
+    $('#fr-p').onchange = lista; lista();
+    $('#fr-ok').onclick = async function () {
+      var f = $('#fr-cfg'); if (!f.reportValidity()) return;
+      var link = f.link.value.trim();
+      if (link && !/^https:\/\/(chat\.whatsapp\.com|wa\.me|whatsapp\.com)\//.test(link)) return toast('Use um link do WhatsApp (chat.whatsapp.com/…)', 1);
+      cfg = { link: link, link_publico: f.pub.value === 'true' };
+      try { await db('sk_settings?key=eq.recrutamento', { metodo: 'PATCH', corpo: { value: cfg } }); toast('Salvo'); } catch (e) { toast(e.message, 1); }
+    };
+    $('#fr-exp').onclick = function () { baixar('recrutamento-el-sophorenkakoren.csv', csv([['data', 'perfil', 'nome', 'email', 'whatsapp', 'local', 'empresa', 'cargo', 'porte', 'site', 'interesse', 'mensagem', 'status']].concat(l.map(function (x) { return [x.created_at, x.perfil, x.nome, x.email, x.whatsapp, x.local, x.empresa, x.cargo, x.porte, x.site, x.interesse, x.mensagem, x.status]; })))); };
+  };
+
   M['Membros & Permissões'] = async function () {
     var ops = await comunidadesOps();
     corpo.innerHTML = '<div class="abas" id="sub"><button aria-pressed="true" data-s="perfis">Contas & papéis</button><button aria-pressed="false" data-s="membros">Membros oficiais</button><button aria-pressed="false" data-s="cand">Candidaturas</button></div><div id="sub-c"></div>';

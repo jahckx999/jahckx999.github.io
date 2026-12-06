@@ -2,7 +2,9 @@ document.addEventListener('sk:pronto', async function () {
   var box = SK.$('#redes'), redes = (await SK.config('redes')) || [], site = (await SK.config('site')) || {};
   box.innerHTML = redes.map(function (r) {
     var u = SK.urlSegura(r.url);
-    return '<a class="cartao rede" style="--cor:' + SK.esc(r.cor || '#E7C25A') + '" href="' + SK.esc(u || '#') + '" target="_blank" rel="noopener me"><span class="ic">' + SK.esc(r.rede.slice(0, 2)) + '</span><span><b>' + SK.esc(r.rede) + '</b><small>@' + SK.esc(site.handle || 'sophorenkakoren') + '</small></span></a>';
+    var miolo = '<span class="ic">' + SK.esc(r.rede.slice(0, 2)) + '</span><span><b>' + SK.esc(r.rede) + '</b><small>' + (u ? '@' + SK.esc(site.handle || 'sophorenkakoren') : SK.t('emBreve', 'Em breve')) + '</small></span>';
+    return u ? '<a class="cartao rede" style="--cor:' + SK.esc(r.cor || '#E7C25A') + '" href="' + SK.esc(u) + '" target="_blank" rel="noopener me">' + miolo + '</a>'
+             : '<div class="cartao rede" style="--cor:' + SK.esc(r.cor || '#E7C25A') + ';opacity:.55">' + miolo + '</div>';
   }).join('');
   var f = SK.$('#f-contato'), via = 'whatsapp';
   SK.$$('button[data-via]', f).forEach(function (b) { b.addEventListener('click', function () { via = b.dataset.via; }); });
