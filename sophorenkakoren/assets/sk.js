@@ -119,8 +119,8 @@
   SK.auth = {
     usuario: function () { var s = sessao(); return s && s.user; },
     entrar: async function (email, senha) { var s = await authReq('token?grant_type=password', { email: email, password: senha }); guardar(s); return s.user; },
-    cadastrar: async function (email, senha, nome) { var s = await authReq('signup', { email: email, password: senha, data: { nome: nome } }); if (s.access_token) guardar(s); return s; },
-    recuperar: function (email) { return authReq('recover', { email: email }); },
+    cadastrar: async function (email, senha, nome) { var s = await authReq('signup?redirect_to=' + encodeURIComponent(location.origin + BASE + 'membros/'), { email: email, password: senha, data: { nome: nome } }); if (s.access_token) guardar(s); return s; },
+    recuperar: function (email) { return authReq('recover?redirect_to=' + encodeURIComponent(location.origin + BASE + 'membros/'), { email: email }); },
     novaSenha: async function (senha, tk) { return authReq('user', { password: senha }, 'PUT', tk || await token()); },
     usarHash: function () {
       var h = new URLSearchParams(location.hash.slice(1)); var at = h.get('access_token');
