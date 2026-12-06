@@ -167,3 +167,44 @@ footer.rodape nav a{text-decoration:none;color:var(--t2);font-size:.74rem;letter
 .carregando{opacity:.6}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* formulário em 2 colunas */
+.form-duas{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+/* ingresso com QR */
+.qr-ingresso{margin-top:12px;display:grid;justify-items:center;gap:6px;padding:14px;border-radius:16px;background:linear-gradient(150deg,rgba(231,194,90,.16),rgba(124,77,255,.16));border:1px solid var(--linha)}
+.qr-ingresso svg{width:min(220px,70vw);height:auto;border-radius:10px;box-shadow:0 0 30px -6px rgba(231,194,90,.6)}
+.qr-ingresso small{color:var(--t2);letter-spacing:.08em}
+
+/* ================= 5D: giroscópio de luz, profundidade e neon ================= */
+.giro3d{position:absolute;inset:-16%;perspective:1100px;pointer-events:none;z-index:0}
+.giro3d .eixo{position:absolute;inset:0;transform-style:preserve-3d;animation:giro3d 26s linear infinite}
+.giro3d i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--cor);box-shadow:0 0 14px var(--cor),inset 0 0 14px var(--cor);opacity:.55;transform:rotateY(calc(var(--n) * 25.7deg)) rotateX(68deg)}
+.giro3d i:nth-child(1){--n:0;--cor:var(--c1)}.giro3d i:nth-child(2){--n:1;--cor:var(--c2)}.giro3d i:nth-child(3){--n:2;--cor:var(--c3)}.giro3d i:nth-child(4){--n:3;--cor:var(--c4)}
+.giro3d i:nth-child(5){--n:4;--cor:var(--c5)}.giro3d i:nth-child(6){--n:5;--cor:var(--c6)}.giro3d i:nth-child(7){--n:6;--cor:var(--c7)}
+@keyframes giro3d{from{transform:rotateX(18deg) rotateY(0)}to{transform:rotateX(18deg) rotateY(360deg)}}
+.selo img{z-index:1}
+.heroi h1{filter:drop-shadow(0 0 22px rgba(231,194,90,.35))}
+
+/* portal no topo das páginas internas */
+.portal-topo{position:relative;width:110px;height:110px;margin:0 auto 6px}
+.portal-topo .giro3d{inset:0}
+.portal-topo .nucleo{position:absolute;inset:26%;color:var(--ouro-2);filter:drop-shadow(0 0 10px rgba(231,194,90,.8));animation:gira 30s linear infinite}
+.portal-topo .nucleo svg{width:100%;height:100%}
+
+/* cartões com profundidade 3D e brilho que segue o dedo/cursor */
+.cartao{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s ease,box-shadow .35s}
+.cartao::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cor,#7C4DFF) 32%,transparent),transparent 45%)}
+.cartao:hover::after{opacity:1}
+a.cartao:hover{--ty:-4px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.cartao:hover{box-shadow:0 30px 80px -30px color-mix(in srgb,var(--cor,#7C4DFF) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--cor,#7C4DFF) 35%,transparent)}
+
+/* linha de chakras entre seções */
+.secao+.secao::before{content:"";display:block;height:1px;margin:0 auto 60px;width:min(80%,720px);background:linear-gradient(90deg,transparent,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),transparent);box-shadow:0 0 12px rgba(199,125,255,.6);opacity:.7}
+
+/* forças: brilho pulsante em cascata */
+.forca{animation:respira 5s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.35s)}
+@keyframes respira{50%{box-shadow:0 0 38px -8px var(--cor),inset 0 0 40px -16px var(--cor)}}
+.hamb,.acoes{flex-shrink:0}
+.logo{min-width:0}
+.logo span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:440px){.logo span{font-size:.6rem;letter-spacing:.06em}.logo img{width:34px;height:34px}.idioma{padding:6px 4px}.topo-in{gap:8px;padding:10px 12px}}

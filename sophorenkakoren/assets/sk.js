@@ -175,6 +175,19 @@
     var ano = SK.$('#ano'); if (ano) ano.textContent = new Date().getFullYear();
     var u = SK.auth.usuario(), b = SK.$('.entrar span'); if (u && b) { b.dataset.i18n = 'minhaArea'; b.textContent = 'Minha área'; }
     SK.$$('.geo-auto').forEach(function (el) { el.innerHTML = SK.geo(el.dataset.geo); });
+    var giro = '<div class="giro3d" aria-hidden="true"><div class="eixo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
+    var selo = SK.$('.heroi .selo'); if (selo) selo.insertAdjacentHTML('afterbegin', giro);
+    SK.$$('.pagina-topo .cab').forEach(function (c, i) { c.insertAdjacentHTML('afterbegin', '<div class="portal-topo" aria-hidden="true">' + giro + '<span class="nucleo">' + SK.geo(['metatron', 'flor', 'merkaba', 'yantra', 'estrela'][location.pathname.length % 5]) + '</span></div>'); });
+    SK.$$('.forca').forEach(function (f, i) { f.style.setProperty('--i', i); });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.addEventListener('pointermove', function (e) {
+        var c = e.target.closest && e.target.closest('.cartao'); if (!c || c.closest('.modal') || c.querySelector('form,table')) return;
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+        c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+      });
+      document.addEventListener('pointerout', function (e) { var c = e.target.closest && e.target.closest('.cartao'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

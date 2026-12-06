@@ -160,7 +160,7 @@
   M['Ingressos & Acessos'] = async function () {
     var evs = await db('sk_events?select=id,titulo,slug&order=inicio.asc.nullslast').catch(function () { return []; });
     corpo.innerHTML = '<div class="barra"><label class="c"><span>Evento</span><select id="fe-ev"><option value="">Todos</option>' + evs.map(function (e) { return '<option value="' + e.id + '">' + esc(e.titulo) + '</option>'; }).join('') + '</select></label><label class="c"><span>Status</span><select id="fe-st"><option value="">Todos</option><option>pendente</option><option>pago</option><option>usado</option><option>cancelado</option><option>reembolsado</option></select></label><label class="c"><span>Buscar (nome, e-mail, código)</span><input id="fe-q"></label>' +
-      '<button class="btn ouro-b pq" id="emitir">+ Emitir ingresso / cortesia</button><button class="btn pq" id="exp">Exportar CSV</button></div><div id="tk" class="rolar"></div><div id="tk-ed"></div>';
+      '<button class="btn ouro-b pq" id="emitir">+ Emitir ingresso / cortesia</button><button class="btn pq" id="exp">Exportar CSV</button><a class="btn pq" href="/sophorenkakoren/checkin/">&#128247; Check-in QR</a></div><div id="tk" class="rolar"></div><div id="tk-ed"></div>';
     var lista = [];
     async function carregar() {
       var q = 'sk_tickets?select=*,sk_events(titulo,slug),sk_plans(nome)&order=created_at.desc&limit=1000';
@@ -201,6 +201,16 @@
     carregar();
   };
 
+  M['Propostas B2B'] = async function () {
+    var l = await db('sk_leads?select=*&order=created_at.desc').catch(function (e) { toast(e.message, 1); return []; });
+    var ST = ['novo', 'em conversa', 'proposta enviada', 'fechado', 'perdido'];
+    corpo.innerHTML = '<div class="kpis">' + ST.map(function (s, i) { return '<div class="kpi" style="--cor:' + SK.CHAKRAS[i] + '"><small>' + s + '</small><b>' + l.filter(function (x) { return x.status === s; }).length + '</b></div>'; }).join('') + '</div>' +
+      '<div class="barra"><button class="btn pq" id="exp-l">Exportar CSV</button></div><div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Contato</th><th>Serviço</th><th>Equipe · formato</th><th>Objetivo</th><th>Status</th><th></th></tr></thead><tbody>' +
+      l.map(function (x) { var n = String(x.whatsapp || '').replace(/\D/g, ''); return '<tr><td><b>' + esc(x.empresa || '—') + '</b><br><small>' + new Date(x.created_at).toLocaleString('pt-BR') + '</small></td><td>' + esc(x.nome) + '<br><small>' + esc(x.email) + '<br>' + esc(x.whatsapp || '') + '</small></td><td>' + esc(x.servico) + '</td><td>' + esc([x.porte, x.formato].filter(Boolean).join(' · ')) + '</td><td style="max-width:320px">' + esc(x.mensagem || '') + '</td><td><select data-ld="' + x.id + '" style="padding:6px;border-radius:8px;background:#0b0420;border:1px solid var(--linha2)">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td><td style="white-space:nowrap">' + (n ? '<a class="btn pq" target="_blank" rel="noopener" href="https://wa.me/' + n + '?text=' + encodeURIComponent('Olá, ' + x.nome + '! Aqui é da EL SOPHORENKAKOREN. Recebemos seu pedido de proposta de ' + x.servico + (x.empresa ? ' para a ' + x.empresa : '') + '. Podemos conversar?') + '">WhatsApp</a> ' : '') + '<a class="btn pq" href="mailto:' + encodeURIComponent(x.email) + '?subject=' + encodeURIComponent('Proposta · ' + x.servico + ' · EL SOPHORENKAKOREN') + '">E-mail</a></td></tr>'; }).join('') + '</tbody></table></div>' + (l.length ? '' : '<p class="vazio">Nenhum pedido de proposta ainda.</p>');
+    $$('[data-ld]').forEach(function (s) { s.onchange = async function () { try { await db('sk_leads?id=eq.' + s.dataset.ld, { metodo: 'PATCH', corpo: { status: s.value } }); toast('Atualizado'); } catch (e) { toast(e.message, 1); } }; });
+    $('#exp-l').onclick = function () { baixar('propostas-b2b.csv', csv([['data', 'empresa', 'nome', 'email', 'whatsapp', 'servico', 'porte', 'formato', 'objetivo', 'status']].concat(l.map(function (x) { return [x.created_at, x.empresa, x.nome, x.email, x.whatsapp, x.servico, x.porte, x.formato, x.mensagem, x.status]; })))); };
+  };
+
   M['Membros & Permissões'] = async function () {
     var ops = await comunidadesOps();
     corpo.innerHTML = '<div class="abas" id="sub"><button aria-pressed="true" data-s="perfis">Contas & papéis</button><button aria-pressed="false" data-s="membros">Membros oficiais</button><button aria-pressed="false" data-s="cand">Candidaturas</button></div><div id="sub-c"></div>';
@@ -233,7 +243,7 @@
       antes: function (o) { o.slug = slugify(o.slug || o.nome); } }); }
     async function pla() { var ops = await comunidadesOps(); await crud({ alvo: alvo, tabela: 'sk_plans', nome: 'Plano', ordem: 'ordem.asc', padrao: { moeda: 'BRL', periodo: 'mensal', role_concedido: 'membro', publico: true },
       colunas: [['nome', 'Plano'], ['preco', 'Preço', function (r) { return SK.moeda(r.preco, r.moeda); }], ['periodo', 'Período'], ['role_concedido', 'Concede'], ['checkouts', 'Checkouts', function (r) { return (r.checkouts || []).length; }]],
-      campos: [{ k: 'nome', rot: 'Nome', req: true }, { k: 'community_id', rot: 'Comunidade', tipo: 'select', ops: ops }, { k: 'preco', rot: 'Preço', tipo: 'number' }, { k: 'moeda', rot: 'Moeda', tipo: 'select', ops: MOEDAS }, { k: 'periodo', rot: 'Período', tipo: 'select', ops: ['mensal', 'trimestral', 'semestral', 'anual', 'vitalício', 'único'] }, { k: 'role_concedido', rot: 'Papel concedido', tipo: 'select', ops: ['membro', 'club', 'partner'] }, { k: 'ordem', rot: 'Ordem', tipo: 'number' }, { k: 'publico', rot: 'Visível?', tipo: 'bool' }, { k: 'beneficios', rot: 'Benefícios (separe por |)', tipo: 'tags', largo: true }],
+      campos: [{ k: 'nome', rot: 'Nome', req: true }, { k: 'community_id', rot: 'Comunidade', tipo: 'select', ops: ops }, { k: 'preco', rot: 'Preço (vazio = entrada por candidatura)', tipo: 'number' }, { k: 'moeda', rot: 'Moeda', tipo: 'select', ops: MOEDAS }, { k: 'periodo', rot: 'Período', tipo: 'select', ops: ['mensal', 'trimestral', 'semestral', 'anual', 'vitalício', 'único'] }, { k: 'role_concedido', rot: 'Papel concedido', tipo: 'select', ops: ['membro', 'club', 'partner'] }, { k: 'ordem', rot: 'Ordem', tipo: 'number' }, { k: 'publico', rot: 'Visível?', tipo: 'bool' }, { k: 'beneficios', rot: 'Benefícios (separe por |)', tipo: 'tags', largo: true }],
       extra: function (r, box) { var ck = linhasCheckout(r.checkouts); box.appendChild(ck); return ck; }, antes: function (o, r, ck) { o.checkouts = ck.ler(); } }); }
     var F = { c: com, p: pla };
     $$('#sub button').forEach(function (b) { b.onclick = function () { $$('#sub button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); F[b.dataset.s](); }; });

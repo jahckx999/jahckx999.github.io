@@ -34,7 +34,18 @@
 <main><section class="secao pagina-topo"><div class="cab"><div class="sobre" data-i18n="s_serv">Serviços · Produtos · Portfólio</div><h1 class="ouro" data-i18n="sv_t">O que entregamos</h1><div class="orn" aria-hidden="true"><svg viewBox="-70 -70 140 140"><g fill="none" stroke="currentColor" stroke-width="7"><circle r="26"/><circle cx="26" r="26"/><circle cx="-26" r="26"/></g></svg></div><p data-i18n="sv_d">Escolha a comunidade e veja fotos, vídeos, textos e depoimentos de cada uma.</p></div>
 <div class="abas" id="abas-com" aria-label="Comunidades"></div>
 <div class="abas" id="abas-tipo" aria-label="Tipo de conteúdo"></div>
-<div class="grade" id="portfolio" style="--min:290px"><p class="vazio" data-i18n="carregando">Carregando…</p></div></section></main>
+<div class="grade" id="portfolio" style="--min:290px"><p class="vazio" data-i18n="carregando">Carregando…</p></div></section>
+<section class="secao" id="proposta"><div class="cab"><div class="sobre" data-i18n="s_b2b">Atendimento individual a empresas</div><h2 class="ouro" data-i18n="pp_t">Solicite uma proposta</h2><div class="orn" aria-hidden="true"><svg viewBox="-70 -70 140 140"><g fill="none" stroke="currentColor" stroke-width="7"><circle r="26"/><circle cx="26" r="26"/><circle cx="-26" r="26"/></g></svg></div><p data-i18n="pp_d">Mentorias, treinamentos, cursos, consultoria, desenvolvimento pessoal e palestras sob medida para a sua empresa.</p></div>
+<div class="cartao" style="max-width:760px;margin:0 auto"><form class="f form-duas" id="f-proposta">
+<label class="c"><span data-i18n="servico">Serviço</span><select name="servico" id="pp-servico"><option value="" data-i18n="variosServicos">Vários / ainda não sei</option></select></label>
+<label class="c"><span data-i18n="empresa">Empresa / Projeto</span><input name="empresa" maxlength="160" required autocomplete="organization"></label>
+<label class="c"><span data-i18n="nome">Nome</span><input name="nome" maxlength="120" required autocomplete="name"></label>
+<label class="c"><span>E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+<label class="c"><span>WhatsApp</span><input name="whats" type="tel" maxlength="30" autocomplete="tel"></label>
+<label class="c"><span data-i18n="porte">Tamanho da equipe</span><select name="porte"><option>1–10</option><option>11–50</option><option>51–200</option><option>201–1000</option><option>1000+</option></select></label>
+<label class="c"><span data-i18n="formato">Formato</span><select name="formato"><option data-i18n="presencial">Presencial</option><option data-i18n="online">Online</option><option data-i18n="hibrido">Híbrido</option></select></label>
+<label class="c" style="grid-column:1/-1"><span data-i18n="objetivoEmpresa">Objetivo da empresa</span><textarea name="msg" maxlength="3000"></textarea></label>
+<button class="btn ouro-b" style="grid-column:1/-1" data-i18n="enviarPedido">Enviar pedido de proposta</button><div class="aviso" hidden style="grid-column:1/-1"></div></form></div></section></main>
 <footer class="rodape">
   <img src="/sophorenkakoren/assets/logo-256.png" alt="" width="64" height="64">
   <div class="ouro" style="font-family:var(--serif);letter-spacing:.2em">EL SOPHORENKAKOREN</div>

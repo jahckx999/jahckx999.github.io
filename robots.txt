@@ -9,4 +9,5 @@ Disallow: /teia-das-linguas/painel/
 Disallow: /teia-das-linguas/tools/
 Disallow: /sophorenkakoren/central/
 Disallow: /sophorenkakoren/membros/
+Disallow: /sophorenkakoren/checkin/
 Sitemap: https://kaelenvash.com/sitemap.xml

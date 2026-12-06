@@ -52,7 +52,8 @@ document.addEventListener('sk:pronto', async function () {
   var ST = { pago: '✓ Pago', usado: '✓ Utilizado', pendente: '⏳ Aguardando pagamento', cancelado: 'Cancelado', reembolsado: 'Reembolsado' };
   $('#mb-tk').innerHTML = tks.length ? tks.map(function (k) {
     var nome = (k.sk_events && k.sk_events.titulo) || (k.sk_plans && k.sk_plans.nome) || '—';
-    return '<div style="padding:12px 0;border-bottom:1px solid var(--linha2)"><b>' + esc(nome) + '</b><br><small style="color:var(--t2)">' + esc(t('st_' + k.status, ST[k.status])) + ' · ' + SK.moeda(k.valor, k.moeda) + ' · ' + t('codigo', 'Código') + ' <b style="letter-spacing:.15em;color:var(--ouro-1)">' + esc(k.codigo) + '</b></small></div>';
+    var qr = (k.status === 'pago' && k.event_id && window.QR) ? '<div class="qr-ingresso">' + QR.svg('https://kaelenvash.com/sophorenkakoren/checkin/?c=' + k.codigo, '#0D0726', '#FFF8E6') + '<small>' + t('qrDica', 'Apresente este QR Code na entrada') + '</small></div>' : '';
+    return '<div style="padding:12px 0;border-bottom:1px solid var(--linha2)"><b>' + esc(nome) + '</b><br><small style="color:var(--t2)">' + esc(t('st_' + k.status, ST[k.status])) + ' · ' + SK.moeda(k.valor, k.moeda) + ' · ' + t('codigo', 'Código') + ' <b style="letter-spacing:.15em;color:var(--ouro-1)">' + esc(k.codigo) + '</b></small>' + qr + '</div>';
   }).join('') : '<p class="vazio">' + t('semIngressos', 'Você ainda não tem ingressos.') + ' <a href="/sophorenkakoren/eventos/">' + t('verEventos', 'Ver eventos') + '</a></p>';
 
   var ids = tks.filter(function (k) { return k.event_id && (k.status === 'pago' || k.status === 'usado'); }).map(function (k) { return k.event_id; });

@@ -41,6 +41,7 @@
     loginErro: 'Wrong email or password (or email not confirmed yet).', digiteEmail: 'Type your email above.', linkEnviado: 'If the email exists, we sent a link to create a new password.', senhaOk: 'Password updated!',
     st_pago: '✓ Paid', st_usado: '✓ Used', st_pendente: '⏳ Awaiting payment', st_cancelado: 'Cancelled', st_reembolsado: 'Refunded',
     role_fundador: 'Founder', role_curador: 'Curator / Staff', role_membro: 'Official Member', role_club: 'Club', role_partner: 'Partner', role_visitante: 'Visitor',
+    paraEmpresas: 'For Companies', solicitarProposta: 'Request a proposal', prop_ok: 'Request received! Our team will contact you to build your company’s proposal.', s_b2b: 'One-to-one service for companies', pp_t: 'Request a proposal', pp_d: 'Mentoring, training, courses, consulting, personal development and talks tailored to your company.', servico: 'Service', variosServicos: 'Several / not sure yet', porte: 'Team size', formato: 'Format', hibrido: 'Hybrid', objetivoEmpresa: 'Company goal', enviarPedido: 'Send proposal request', porCandidatura: 'Entry by application', qrDica: 'Show this QR Code at the entrance',
     c_sobre: 'Founder’s exclusive panel', c_verif: 'Checking access…'
   };
   var es = {
@@ -84,6 +85,7 @@
     loginErro: 'E-mail o contraseña incorrectos (o e-mail aún no confirmado).', digiteEmail: 'Escribe tu e-mail arriba.', linkEnviado: 'Si el e-mail existe, enviamos un enlace para crear una nueva contraseña.', senhaOk: '¡Contraseña actualizada!',
     st_pago: '✓ Pagado', st_usado: '✓ Utilizado', st_pendente: '⏳ Esperando pago', st_cancelado: 'Cancelado', st_reembolsado: 'Reembolsado',
     role_fundador: 'Fundador', role_curador: 'Curador / Staff', role_membro: 'Miembro Oficial', role_club: 'Club', role_partner: 'Partner', role_visitante: 'Visitante',
+    paraEmpresas: 'Para Empresas', solicitarProposta: 'Solicitar propuesta', prop_ok: '¡Solicitud recibida! Nuestro equipo te contactará para armar la propuesta de tu empresa.', s_b2b: 'Atención individual a empresas', pp_t: 'Solicita una propuesta', pp_d: 'Mentorías, entrenamientos, cursos, consultoría, desarrollo personal y conferencias a la medida de tu empresa.', servico: 'Servicio', variosServicos: 'Varios / aún no sé', porte: 'Tamaño del equipo', formato: 'Formato', hibrido: 'Híbrido', objetivoEmpresa: 'Objetivo de la empresa', enviarPedido: 'Enviar solicitud de propuesta', porCandidatura: 'Entrada por postulación', qrDica: 'Presenta este código QR en la entrada',
     c_sobre: 'Panel exclusivo del Fundador', c_verif: 'Verificando acceso…'
   };
   SK.DIC.en = en; SK.DIC.es = es;
