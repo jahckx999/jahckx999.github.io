@@ -218,13 +218,16 @@
     ]);
     cfg = (cfg[0] && cfg[0].value) || { link: '', link_publico: false };
     var PERF = { empresa: 'Empresa', partner: 'Partner', investidor: 'Investidor', membro: 'Membro' }, ST = ['nova', 'em análise', 'aprovada', 'convidada', 'recusada'];
-    corpo.innerHTML = '<div class="kpis">' + Object.keys(PERF).map(function (p, i) { return '<div class="kpi" style="--cor:' + SK.CHAKRAS[i * 2] + '"><small>' + PERF[p] + 's</small><b>' + l.filter(function (x) { return x.perfil === p; }).length + '</b></div>'; }).join('') + '<div class="kpi" style="--cor:var(--ouro-2)"><small>Novas</small><b>' + l.filter(function (x) { return x.status === 'nova'; }).length + '</b></div></div>' +
+    l.sort(function (x, y) { return (y.pontuacao || 0) - (x.pontuacao || 0) || (y.created_at > x.created_at ? 1 : -1); });
+    var COR_CL = { A: '#2EF5A0', B: '#FFD43B', C: '#FF8A1F' };
+    corpo.innerHTML = '<div class="kpis">' + Object.keys(PERF).map(function (p, i) { return '<div class="kpi" style="--cor:' + SK.CHAKRAS[i * 2] + '"><small>' + PERF[p] + 's</small><b>' + l.filter(function (x) { return x.perfil === p; }).length + '</b></div>'; }).join('') + '<div class="kpi" style="--cor:var(--ouro-2)"><small>Novas</small><b>' + l.filter(function (x) { return x.status === 'nova'; }).length + '</b></div><div class="kpi" style="--cor:#2EF5A0"><small>Classe A (prioridade)</small><b>' + l.filter(function (x) { return x.classe === 'A'; }).length + '</b></div></div>' +
+      '<div class="cartao" style="margin-bottom:18px;--cor:var(--c4)"><h3>Avisos automáticos e pontuação</h3><p>Cada inscrição recebe uma <b>pontuação de 0 a 100</b> (perfil, porte, dados completos, interesse e motivação) e uma classe: <b style="color:#2EF5A0">A</b> ≥ 70 prioridade · <b style="color:#FFD43B">B</b> 45–69 · <b style="color:#FF8A1F">C</b> &lt; 45. A lista já vem ordenada pela pontuação.</p><p style="margin-top:8px">O aviso de nova inscrição chega por <b>e-mail</b> (chave RESEND_API_KEY) e/ou <b>WhatsApp</b> (CALLMEBOT_PHONE + CALLMEBOT_APIKEY), assim que essas chaves forem guardadas no Supabase.</p></div>' +
       '<div class="cartao" style="margin-bottom:18px"><h3>Comunidade de seleção no WhatsApp Business</h3><form class="f form2" id="fr-cfg"><label class="c largo"><span>Link de convite da comunidade</span><input name="link" type="url" placeholder="https://chat.whatsapp.com/…" value="' + esc(cfg.link || '') + '"></label><label class="c"><span>Mostrar botão "Já recebi convite" no site?</span><select name="pub"><option value="false"' + (cfg.link_publico ? '' : ' selected') + '>Não (só envio aos aprovados)</option><option value="true"' + (cfg.link_publico ? ' selected' : '') + '>Sim</option></select></label></form><div class="barra" style="margin-top:10px"><button class="btn ouro-b pq" id="fr-ok">Salvar</button><a class="btn pq" href="/sophorenkakoren/recrutamento/" target="_blank">Ver página de Admissões</a></div></div>' +
       '<div class="barra"><label class="c"><span>Perfil</span><select id="fr-p"><option value="">Todos</option>' + Object.keys(PERF).map(function (p) { return '<option value="' + p + '">' + PERF[p] + '</option>'; }).join('') + '</select></label><button class="btn pq" id="fr-exp">Exportar CSV</button></div><div id="fr-lista" class="rolar"></div>';
     function lista() {
       var f = $('#fr-p').value, v = l.filter(function (x) { return !f || x.perfil === f; });
-      $('#fr-lista').innerHTML = '<table class="tab"><thead><tr><th>Pessoa</th><th>Perfil</th><th>Empresa · cargo</th><th>Interesse / motivo</th><th>Status</th><th></th></tr></thead><tbody>' + v.map(function (x) {
-        return '<tr><td><b>' + esc(x.nome) + '</b><br><small>' + esc(x.email) + '<br>' + esc(x.whatsapp || '') + '<br>' + esc(x.local || '') + '</small></td><td>' + esc(PERF[x.perfil]) + '</td><td>' + esc([x.empresa, x.cargo, x.porte].filter(Boolean).join(' · ')) + (SK.urlSegura(x.site) ? '<br><a href="' + esc(SK.urlSegura(x.site)) + '" target="_blank" rel="noopener">site</a>' : (x.site ? '<br><small>' + esc(x.site) + '</small>' : '')) + '</td><td style="max-width:320px">' + esc(x.interesse || '') + '<br><small>' + esc(x.mensagem || '') + '</small></td>' +
+      $('#fr-lista').innerHTML = '<table class="tab"><thead><tr><th>Nota</th><th>Pessoa</th><th>Perfil</th><th>Empresa · cargo</th><th>Interesse / motivo</th><th>Status</th><th></th></tr></thead><tbody>' + v.map(function (x) {
+        return '<tr><td title="' + esc((x.motivos || []).join(' · ')) + '"><b style="font-family:var(--serif);font-size:1.4rem;color:' + (COR_CL[x.classe] || 'var(--t2)') + '">' + (x.pontuacao == null ? '—' : x.pontuacao) + '</b><br><span class="pilula" style="color:' + (COR_CL[x.classe] || 'var(--t2)') + '">Classe ' + esc(x.classe || '—') + '</span>' + ((x.motivos || []).length ? '<details style="margin-top:6px;font-size:.72rem;color:var(--t3)"><summary style="cursor:pointer">por quê</summary>' + x.motivos.map(esc).join('<br>') + '</details>' : '') + '</td><td><b>' + esc(x.nome) + '</b><br><small>' + esc(x.email) + '<br>' + esc(x.whatsapp || '') + '<br>' + esc(x.local || '') + '</small></td><td>' + esc(PERF[x.perfil]) + '</td><td>' + esc([x.empresa, x.cargo, x.porte].filter(Boolean).join(' · ')) + (SK.urlSegura(x.site) ? '<br><a href="' + esc(SK.urlSegura(x.site)) + '" target="_blank" rel="noopener">site</a>' : (x.site ? '<br><small>' + esc(x.site) + '</small>' : '')) + '</td><td style="max-width:320px">' + esc(x.interesse || '') + '<br><small>' + esc(x.mensagem || '') + '</small></td>' +
           '<td><select data-rs="' + x.id + '" style="padding:6px;border-radius:8px;background:#0b0420;border:1px solid var(--linha2)">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td>' +
           '<td style="white-space:nowrap"><button class="btn ouro-b pq" data-conv="' + x.id + '">Aprovar e convidar</button> <button class="btn pq" data-conv-wa="' + x.id + '">WhatsApp</button></td></tr>';
       }).join('') + '</tbody></table>' + (v.length ? '' : '<p class="vazio">Nenhuma inscrição ainda.</p>');
@@ -250,7 +253,7 @@
       cfg = { link: link, link_publico: f.pub.value === 'true' };
       try { await db('sk_settings?key=eq.recrutamento', { metodo: 'PATCH', corpo: { value: cfg } }); toast('Salvo'); } catch (e) { toast(e.message, 1); }
     };
-    $('#fr-exp').onclick = function () { baixar('recrutamento-el-sophorenkakoren.csv', csv([['data', 'perfil', 'nome', 'email', 'whatsapp', 'local', 'empresa', 'cargo', 'porte', 'site', 'interesse', 'mensagem', 'status']].concat(l.map(function (x) { return [x.created_at, x.perfil, x.nome, x.email, x.whatsapp, x.local, x.empresa, x.cargo, x.porte, x.site, x.interesse, x.mensagem, x.status]; })))); };
+    $('#fr-exp').onclick = function () { baixar('recrutamento-el-sophorenkakoren.csv', csv([['data', 'pontuacao', 'classe', 'perfil', 'nome', 'email', 'whatsapp', 'local', 'empresa', 'cargo', 'porte', 'site', 'interesse', 'mensagem', 'status']].concat(l.map(function (x) { return [x.created_at, x.pontuacao, x.classe, x.perfil, x.nome, x.email, x.whatsapp, x.local, x.empresa, x.cargo, x.porte, x.site, x.interesse, x.mensagem, x.status]; })))); };
   };
 
   M['Membros & Permissões'] = async function () {
@@ -388,10 +391,46 @@
   };
 
   M['Shopping'] = async function () {
-    var lojas = (await SK.config('lojas')) || [];
-    corpo.innerHTML = '<div class="cartao"><h3>EL SOPHORENKAKOREN SHOPPING · lojas</h3><p>Cole o link de cada loja. Lojas sem link aparecem como “Em breve”.</p><form class="f" id="fl">' + lojas.map(function (l, i) { return '<div class="linhas"><div class="linha" style="grid-template-columns:1fr 2fr"><input data-n="' + i + '" value="' + esc(l.loja) + '"><input data-u="' + i + '" type="url" value="' + esc(l.url || '') + '" placeholder="https://"></div></div>'; }).join('') + '</form><div class="barra"><button class="btn pq" id="add-l">+ Loja</button><button class="btn ouro-b" id="fl-ok">Salvar lojas</button></div></div>';
-    $('#add-l').onclick = function () { lojas.push({ loja: 'Nova loja', url: '' }); M['Shopping'].call(null, lojas); };
-    $('#fl-ok').onclick = async function () { var f = $('#fl'); if (!f.reportValidity()) return; var nova = $$('[data-n]').map(function (i) { return { loja: i.value.trim(), url: $('[data-u="' + i.dataset.n + '"]').value.trim() }; }).filter(function (l) { return l.loja; }); try { await db('sk_settings?key=eq.lojas', { metodo: 'PATCH', corpo: { value: nova } }); SK._cfg.lojas = nova; toast('Lojas salvas'); } catch (e) { toast(e.message, 1); } };
+    var lojas = ((await SK.config('lojas')) || []).map(function (l) { return Object.assign({ descricao: '', ativo: true, destaque: false }, l); });
+    /* domínio oficial esperado de cada plataforma, para evitar link errado ou golpe */
+    var DOM = { 'YouTube Shopping': ['youtube.com', 'youtu.be'], 'Instagram Shopping': ['instagram.com'], 'TikTok Shop': ['tiktok.com', 'shop.tiktok.com'], 'Mercado Livre': ['mercadolivre.com.br', 'mercadolibre.com', 'mercadolivre.com'], 'Facebook Shop & Marketplace': ['facebook.com', 'fb.com', 'fb.me'], 'Pinterest Catálogo': ['pinterest.com', 'pin.it', 'br.pinterest.com'], 'WhatsApp Business Catálogo': ['wa.me', 'whatsapp.com'], 'X Shop': ['x.com', 'twitter.com'], 'Hotmart': ['hotmart.com', 'pay.hotmart.com', 'go.hotmart.com'], 'Loja Shopify': ['myshopify.com'] };
+    function confere(loja, url) {
+      if (!url) return { ok: true, txt: 'Em breve (sem link)' };
+      var u; try { u = new URL(url); } catch (e) { return { ok: false, txt: 'Link inválido' }; }
+      if (u.protocol !== 'https:') return { ok: false, txt: 'Use https://' };
+      var d = DOM[loja]; if (!d) return { ok: true, txt: 'Link próprio' };
+      var host = u.hostname.replace(/^www\./, '');
+      return d.some(function (x) { return host === x || host.endsWith('.' + x); }) ? { ok: true, txt: '✓ Domínio oficial' } : { ok: false, txt: 'Domínio diferente do oficial (' + d[0] + ')' };
+    }
+    function linha(l, i) {
+      var c = confere(l.loja, l.url);
+      return '<div class="cartao" style="margin-bottom:12px;--cor:' + SK.CHAKRAS[i % 7] + '"><div class="form2">' +
+        '<label class="c"><span>Loja / plataforma</span><input data-k="loja" value="' + esc(l.loja) + '" required></label>' +
+        '<label class="c"><span>Link real da loja</span><input data-k="url" type="url" placeholder="https://" value="' + esc(l.url || '') + '"></label>' +
+        '<label class="c largo"><span>Descrição curta (aparece no site)</span><input data-k="descricao" maxlength="140" value="' + esc(l.descricao || '') + '" placeholder="Ex.: e-books, mentorias e produtos EL SOPHORENKAKOREN"></label>' +
+        '<label class="c"><span>Visível no site?</span><select data-k="ativo"><option value="true"' + (l.ativo !== false ? ' selected' : '') + '>Sim</option><option value="false"' + (l.ativo === false ? ' selected' : '') + '>Não</option></select></label>' +
+        '<label class="c"><span>Destaque?</span><select data-k="destaque"><option value="false">Não</option><option value="true"' + (l.destaque ? ' selected' : '') + '>Sim</option></select></label></div>' +
+        '<div class="barra" style="margin:10px 0 0"><span class="pilula" style="color:' + (c.ok ? '#2EF5A0' : '#FF6B8A') + '" data-st>' + esc(c.txt) + '</span>' + (SK.urlSegura(l.url) ? '<a class="btn pq" href="' + esc(l.url) + '" target="_blank" rel="noopener">Testar link</a>' : '') +
+        '<button class="btn pq" type="button" data-up="' + i + '">↑</button><button class="btn pq" type="button" data-del="' + i + '">Remover</button></div></div>';
+    }
+    function ler() { return $$('#fl > .cartao').map(function (c) { var o = {}; $$('[data-k]', c).forEach(function (i) { o[i.dataset.k] = i.tagName === 'SELECT' ? i.value === 'true' : i.value.trim(); }); return o; }); }
+    function render() {
+      var ativas = lojas.filter(function (l) { return l.url; }).length;
+      corpo.innerHTML = '<div class="kpis"><div class="kpi" style="--cor:var(--c4)"><small>Lojas com link</small><b>' + ativas + ' / ' + lojas.length + '</b></div><div class="kpi" style="--cor:var(--c3)"><small>Em breve</small><b>' + (lojas.length - ativas) + '</b></div></div>' +
+        '<div class="cartao" style="margin-bottom:16px"><h3>EL SOPHORENKAKOREN SHOPPING</h3><p>Cole o link real de cada loja. A Central confere se o link é do domínio oficial da plataforma (proteção contra link errado). Lojas sem link aparecem no site como “Em breve”.</p></div>' +
+        '<form id="fl">' + lojas.map(linha).join('') + '</form><div class="barra"><button class="btn pq" id="add-l">+ Nova loja</button><button class="btn ouro-b" id="fl-ok">Salvar lojas</button><a class="btn pq" href="/sophorenkakoren/shopping/" target="_blank">Ver página Shopping</a></div>';
+      $$('#fl input[data-k="url"]').forEach(function (inp) { inp.oninput = function () { var c = inp.closest('.cartao'), r = confere($('[data-k="loja"]', c).value, inp.value.trim()), s = $('[data-st]', c); s.textContent = r.txt; s.style.color = r.ok ? '#2EF5A0' : '#FF6B8A'; }; });
+      $$('[data-del]').forEach(function (b) { b.onclick = function () { lojas = ler(); lojas.splice(+b.dataset.del, 1); render(); }; });
+      $$('[data-up]').forEach(function (b) { b.onclick = function () { lojas = ler(); var i = +b.dataset.up; if (i > 0) { var t = lojas[i - 1]; lojas[i - 1] = lojas[i]; lojas[i] = t; } render(); }; });
+      $('#add-l').onclick = function () { lojas = ler(); lojas.push({ loja: 'Nova loja', url: '', descricao: '', ativo: true, destaque: false }); render(); };
+      $('#fl-ok').onclick = async function () {
+        var nova = ler().filter(function (l) { return l.loja; });
+        var ruins = nova.filter(function (l) { return !confere(l.loja, l.url).ok; });
+        if (ruins.length && !confirm('Atenção: ' + ruins.map(function (l) { return l.loja; }).join(', ') + ' com link fora do domínio oficial. Salvar mesmo assim?')) return;
+        try { await db('sk_settings?key=eq.lojas', { metodo: 'PATCH', corpo: { value: nova } }); SK._cfg.lojas = nova; lojas = nova; toast('Lojas salvas'); render(); } catch (e) { toast(e.message, 1); }
+      };
+    }
+    render();
   };
 
   M['Configurações'] = async function () {
