@@ -137,6 +137,7 @@
   /* ---------- temas: cada site/rede ganha sua estrutura visual ---------- */
   const TEMAS = {
     'teia-universal': { rotulo: 'Portal Espiritual', c1: '#2A0B55', c2: '#5B21B6', acento: '#C4B5FD', motivo: 'teia', icone: 'teia', forca: 'protecao', cta: 'Entrar no portal' },
+    'el-sophorenkakoren': { rotulo: 'Negócios & Mastermind', c1: '#160B3A', c2: '#4B2BD1', acento: '#E7C25A', motivo: 'teia', icone: 'joia', forca: 'riqueza', cta: 'Entrar no universo' },
     'teia-das-linguas': { rotulo: 'Escola de Idiomas', c1: '#06243A', c2: '#0E7490', acento: '#67E8F9', motivo: 'letras', icone: 'idiomas', forca: 'sabedoria', cta: 'Começar a aprender' },
     'radar-futuro': { rotulo: 'Notícias Diárias', c1: '#05132E', c2: '#1D4ED8', acento: '#7DD3FC', motivo: 'radar', icone: 'radar', forca: 'poder', cta: 'Ver o radar', hosts: ['blogspot.com'] },
     'garimpo-diario': { rotulo: 'Ofertas do Dia', c1: '#2A1500', c2: '#B45309', acento: '#FCD34D', motivo: 'joias', icone: 'joia', forca: 'riqueza', cta: 'Garimpar ofertas', hosts: ['meli.la', 'mercadolivre.com'] },

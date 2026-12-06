@@ -1,0 +1,28 @@
+/* CENTRAL DE COMANDO - EL SOPHORENKAKOREN */
+.c-abas{position:sticky;top:62px;z-index:6;background:rgba(5,2,15,.88);backdrop-filter:blur(10px);padding:10px 0;margin-bottom:22px;border-bottom:1px solid var(--linha)}
+.c-abas button{font-size:.64rem;padding:9px 13px;min-height:38px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-bottom:22px}
+.kpi{border-radius:16px;padding:16px;background:rgba(13,7,38,.75);border:1px solid color-mix(in srgb,var(--cor,#7C4DFF) 45%,transparent);box-shadow:inset 0 0 30px -18px var(--cor,#7C4DFF)}
+.kpi small{display:block;font:700 .6rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.kpi b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--ouro-1);margin-top:6px;overflow-wrap:anywhere}
+.tab{width:100%;border-collapse:collapse;font-size:.88rem}
+.tab th{text-align:left;font:700 .62rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--vio-2);padding:10px 8px;border-bottom:1px solid var(--linha)}
+.tab td{padding:10px 8px;border-bottom:1px solid var(--linha2);vertical-align:top}
+.tab tr:hover td{background:rgba(124,77,255,.06)}
+.rolar{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.barra .c{min-width:180px}
+.form2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.form2 .largo{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.82rem;border:1px solid var(--linha2);border-radius:10px;padding:7px 10px;cursor:pointer}
+.linhas .linha{display:grid;grid-template-columns:minmax(120px,1fr) minmax(160px,2fr) minmax(110px,1fr) auto;gap:8px;margin-bottom:8px}
+.linhas select,.linhas input{padding:10px;border-radius:10px;border:1px solid var(--linha2);background:rgba(5,2,15,.6);color:var(--t);min-width:0}
+.bloco{margin-top:18px;padding:16px;border-radius:16px;border:1px dashed var(--linha)}
+.bloco>h4{font-family:var(--serif);color:var(--ouro-1);letter-spacing:.06em;margin-bottom:10px}
+.pilula{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 9px;border:1px solid currentColor}
+.p-ativo,.p-pago,.p-publicado,.p-aprovada{color:#2EF5A0}.p-pendente,.p-rascunho,.p-nova,.p-a{color:#FFD43B}.p-cancelado,.p-encerrado,.p-recusada,.p-pausado{color:#FF6B8A}
+.barra-v{height:8px;border-radius:8px;background:rgba(124,77,255,.18);overflow:hidden}
+.barra-v i{display:block;height:100%;background:linear-gradient(90deg,var(--c6),var(--c7),var(--ouro-2))}
+.saida{width:100%;min-height:160px;padding:12px;border-radius:12px;border:1px solid var(--linha2);background:rgba(5,2,15,.7);color:var(--t);font:500 .85rem ui-monospace,Menlo,monospace}
+@media (max-width:640px){.linhas .linha{grid-template-columns:1fr}}

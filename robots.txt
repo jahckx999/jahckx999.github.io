@@ -7,4 +7,6 @@ Disallow: /orcamento/
 Disallow: /teia-universal/painel/
 Disallow: /teia-das-linguas/painel/
 Disallow: /teia-das-linguas/tools/
+Disallow: /sophorenkakoren/central/
+Disallow: /sophorenkakoren/membros/
 Sitemap: https://kaelenvash.com/sitemap.xml

@@ -19,6 +19,17 @@
   ],
   "itens": [
     {
+      "id": "el-sophorenkakoren",
+      "nome": "EL SOPHORENKAKOREN",
+      "descricao": "Negócios, Mastermind, Networking, Mentoria e eventos premium em padrão internacional de luxo.",
+      "url": "/sophorenkakoren/",
+      "categoria": "mundos",
+      "tema": "el-sophorenkakoren",
+      "mandala": "auto",
+      "ativo": true,
+      "destaque": true
+    },
+    {
       "id": "teia-universal",
       "nome": "Teia Universal",
       "descricao": "Espiritualidade, a Fonte Criadora e a hierarquia do Universo pela visão das grandes tradições.",
